@@ -115,3 +115,18 @@ TEST(Folders, FindsAPathInAFolderWithAnyCaseAndSeparator)
 	EXPECT_FALSE(IsInsideFolder("D:/masters_of_Albion_original2", "D:/masters_of_Albion_original"));
 	EXPECT_FALSE(IsInsideFolder("D:/masters_of_albion/runs", "D:/masters_of_Albion_original"));
 }
+
+#ifdef _WIN32
+TEST(Folders, FindsAFolderThatHasASecondName)
+{
+	const auto root = std::filesystem::temp_directory_path() / "moa-folders-test";
+	std::filesystem::create_directories(root / "game" / "runs");
+	std::filesystem::create_directories(root / "other");
+	// The long form of a path is a second name for the same folder.
+	const auto second = std::filesystem::path(L"\\\\?\\" + (root / "game").make_preferred().wstring());
+	EXPECT_TRUE(IsInsideFolder(second / "runs", root / "game"));
+	EXPECT_TRUE(IsInsideFolder(second / "runs" / "not-there", root / "game"));
+	EXPECT_FALSE(IsInsideFolder(second.parent_path() / "other", root / "game"));
+	std::filesystem::remove_all(root);
+}
+#endif

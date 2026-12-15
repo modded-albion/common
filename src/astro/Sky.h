@@ -43,8 +43,9 @@ struct Matrix3
 
 	[[nodiscard]] constexpr Vec3 Apply(Vec3 v) const { return {Dot(rows[0], v), Dot(rows[1], v), Dot(rows[2], v)}; }
 	[[nodiscard]] Matrix3 Transposed() const;
-	[[nodiscard]] friend Matrix3 operator*(const Matrix3& a, const Matrix3& b);
 };
+
+[[nodiscard]] Matrix3 operator*(const Matrix3& a, const Matrix3& b);
 
 /// Return the unit vector of a position on the sky: x to the right ascension 0, y to the right ascension 90 degrees,
 /// z to the north pole of the sky.

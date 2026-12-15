@@ -31,6 +31,7 @@ namespace moa_mod
 	X(const Il2CppAssembly**, il2cpp_domain_get_assemblies, (const Il2CppDomain*, size_t*))         \
 	X(Il2CppThread*, il2cpp_thread_attach, (Il2CppDomain*))                                         \
 	X(void, il2cpp_thread_detach, (Il2CppThread*))                                                  \
+	X(Il2CppThread*, il2cpp_thread_current, ())                                                     \
 	X(const Il2CppImage*, il2cpp_get_corlib, ())                                                    \
 	X(const Il2CppImage*, il2cpp_assembly_get_image, (const Il2CppAssembly*))                       \
 	X(const char*, il2cpp_image_get_name, (const Il2CppImage*))                                     \
@@ -91,13 +92,14 @@ struct Il2CppApi
 };
 
 /// Attach the calling thread to IL2CPP for as long as the object lives. IL2CPP waits at shutdown for each thread
-/// that stays attached, so attach only while the thread calls managed code.
+/// that stays attached, so attach only while the thread calls managed code. If the thread is already attached, the
+/// object does nothing: a second detach of the same thread stops the game.
 class ThreadAttachment
 {
 public:
 	explicit ThreadAttachment(const Il2CppApi& api)
 	    : _api(api)
-	    , _thread(api.il2cpp_thread_attach(api.il2cpp_domain_get()))
+	    , _thread(api.il2cpp_thread_current() == nullptr ? api.il2cpp_thread_attach(api.il2cpp_domain_get()) : nullptr)
 	{
 	}
 	~ThreadAttachment()
