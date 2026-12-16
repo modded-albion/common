@@ -25,6 +25,14 @@ VS_PACKAGE_MANIFEST_SHA256=15519a3e6fb4e7ddab60e19f2c9a7da42cdc4973952707044a369
 MSVC_CRT_VERSION=14.51
 WINDOWS_SDK_VERSION=10.0.26100
 
+# The HLSL compiler of the Windows SDK, for builds that compile Direct3D shaders (only with MOA_WITH_D3DCOMPILER=1).
+# The cab is a package of the Windows SDK in the manifest above, and the file in it is the x64 d3dcompiler_47.dll
+# 10.0.26100.9457.
+D3DCOMPILER_CAB_URL=https://download.visualstudio.microsoft.com/download/pr/8d9439fc-b60d-44e9-88b6-bae33b111f88/Win11Sdk/Sept2026Servicing26100/WindowsSDK261009457/Installers/61d57a7a82309cd161a854a6f4619e52.cab
+D3DCOMPILER_CAB_SHA256=6ef3e512e5cab49a3f5f0dff57408fb81d29ea591a194f6e5978f87750af21c2
+D3DCOMPILER_CAB_FILE=fil3585cb2ea5db13cc0838f8d06b5c9679
+D3DCOMPILER_SHA256=1da540a0ddbc54de4142570c8ec4a4566ef610fce72c181efb55a9332c480790
+
 # vcpkg at this commit. The bootstrap script checks the vcpkg program against the SHA-512 in that commit, and the ports
 # check the SHA-512 of each source archive. The builtin-baseline in each vcpkg.json is the same commit.
 VCPKG_COMMIT=664933b8d385dfc01f4e0cdff4c7c74e71f6a740
