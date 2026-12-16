@@ -65,7 +65,7 @@ llvm_files=()
 for f in clang "clang-${LLVM_VERSION%%.*}" clang-cl lld lld-link llvm-ml llvm-ml64 llvm-ar llvm-lib llvm-rc llvm-mt; do
   llvm_files+=("$llvm_top/bin/$f")
 done
-tar --zstd -xf "$dl/llvm.tar.zst" -C "$root/llvm" --strip-components=1 "${llvm_files[@]}" "$llvm_top/lib/clang"
+tar -I "zstd -d --long=31" -xf "$dl/llvm.tar.zst" -C "$root/llvm" --strip-components=1 "${llvm_files[@]}" "$llvm_top/lib/clang"
 "$root/llvm/bin/clang-cl" --version | head -1
 
 # CMake and Ninja.
