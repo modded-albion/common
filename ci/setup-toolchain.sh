@@ -97,7 +97,7 @@ cp "$dl/vs-package-manifest.vsman" "$dl/xwin/dl/pkg_manifest_$manifest_name.vsma
 rm -rf "$root/winsysroot"
 "$root/xwin/xwin" --accept-license --log-level warn --cache-dir "$dl/xwin" --manifest "$here/vs-channel.json" \
   --arch x86_64 --variant desktop --crt-version "$MSVC_CRT_VERSION" --sdk-version "$WINDOWS_SDK_VERSION" \
-  splat --use-winsysroot-style --preserve-ms-arch-notation --output "$root/winsysroot"
+  splat --include-debug-libs --use-winsysroot-style --preserve-ms-arch-notation --output "$root/winsysroot"
 # The unpacked packages are large and xwin makes them again from the downloads.
 rm -rf "$dl/xwin/unpack"
 ls "$root/winsysroot/VC/Tools/MSVC" "$root/winsysroot/Windows Kits/10/Include"
