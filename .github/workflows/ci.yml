@@ -69,15 +69,15 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -q -y --no-install-recommends wine wine64
 
-      # Make the Wine prefix of the tests before the tests start, and keep wineserver running. Otherwise the first test
-      # program waits for Wine to make the prefix and the test discovery times out.
+      # Start wineserver and the Wine services before the tests, with their output to /dev/null. If the first test
+      # program starts them, they keep its output pipe open and the test discovery times out.
       - name: Prepare Wine
         run: |
           export WINEPREFIX="$HOME/.local/share/masters-of-albion/wine-tests" WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml="
           mkdir -p "$WINEPREFIX"
-          wineboot -i
-          wineserver -w
           wineserver -p
+          wineboot -i </dev/null >/dev/null 2>&1
+          wine cmd /c exit </dev/null >/dev/null 2>&1
 
       - name: Configure
         run: cmake --preset ci-release
