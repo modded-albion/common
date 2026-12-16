@@ -102,6 +102,17 @@ rm -rf "$root/winsysroot"
 rm -rf "$dl/xwin/unpack"
 ls "$root/winsysroot/VC/Tools/MSVC" "$root/winsysroot/Windows Kits/10/Include"
 
+# The HLSL compiler, where the Windows SDK keeps it. Only the builds that compile Direct3D shaders need it.
+if [[ ${MOA_WITH_D3DCOMPILER:-0} == 1 ]]; then
+  fetch "$D3DCOMPILER_CAB_URL" "$D3DCOMPILER_CAB_SHA256" d3dcompiler.cab
+  bin="$root/winsysroot/Windows Kits/10/bin/$WINDOWS_SDK_VERSION.0/x64"
+  mkdir -p "$bin"
+  7z e -y -bso0 -o"$bin" "$dl/d3dcompiler.cab" "$D3DCOMPILER_CAB_FILE"
+  mv "$bin/$D3DCOMPILER_CAB_FILE" "$bin/d3dcompiler_47.dll"
+  echo "$D3DCOMPILER_SHA256  $bin/d3dcompiler_47.dll" | sha256sum -c --status ||
+    fail "d3dcompiler_47.dll does not have the pinned SHA-256 $D3DCOMPILER_SHA256"
+fi
+
 # vcpkg at the pinned commit. The bootstrap script downloads the vcpkg program and checks its SHA-512.
 rm -rf "$root/vcpkg"
 git init -q "$root/vcpkg"
